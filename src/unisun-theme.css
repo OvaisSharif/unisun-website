@@ -1,0 +1,625 @@
+/* UNISUN 60 / 30 / 10 colour system
+   60% Forest: #234B38 (page, sections, footer)
+   30% Oat:    #F3EBDD (header, hero, cards, forms, dialogs)
+   10% Tomato: #D6402A (CTAs, icons, markers, focus)
+   Import this AFTER styles.css so it overrides it. */
+:root {
+  color-scheme: light;
+
+  /* 60% forest */
+  --unisun-forest: #234b38;
+  --unisun-forest-dark: #173628;
+  --unisun-forest-mid: #2d5842;
+
+  /* 30% oat */
+  --unisun-oat: #f3ebdd;
+  --unisun-oat-light: #faf7f0;
+  --unisun-oat-deep: #e8ddca;
+
+  /* 10% tomato */
+  --unisun-tomato: #d6402a;
+  --unisun-tomato-dark: #b5321f; /* tomato text on oat */
+  --unisun-tomato-soft: #ff7a5f; /* tomato icons/marks on forest */
+
+  --unisun-ink: #173628;
+  --unisun-muted: #5b6a61;
+  --unisun-on-forest: rgba(250, 247, 240, 0.78);
+  --unisun-line: rgba(35, 75, 56, 0.16);
+  --unisun-line-dark: rgba(250, 247, 240, 0.2);
+  --unisun-white: #fffefb;
+
+  /* Remap the old tokens in styles.css so nothing keeps the old green/blue/red */
+  --ink: var(--unisun-forest-dark);
+  --ink-soft: var(--unisun-forest);
+  --green: var(--unisun-tomato);
+  --green-dark: var(--unisun-tomato-dark);
+  --blue: var(--unisun-tomato);
+  --red: var(--unisun-tomato);
+  --paper: var(--unisun-oat);
+  --muted: var(--unisun-muted);
+  --line: var(--unisun-line);
+}
+html {
+  background: var(--unisun-forest);
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--unisun-forest);
+  color: var(--unisun-oat-light);
+}
+::selection {
+  background: var(--unisun-tomato);
+  color: #fff;
+}
+
+/* ---------- 60% FOREST: page + sections ---------- */
+.site-shell {
+  background: var(--unisun-forest);
+  color: var(--unisun-oat-light);
+}
+.topline {
+  background: var(--unisun-forest-dark);
+  color: var(--unisun-oat-light);
+}
+.topline-right {
+  color: var(--unisun-oat-deep);
+}
+.topline-dot,
+.topline-right i,
+.footer-bottom i {
+  background: var(--unisun-tomato);
+}
+.topline-dot {
+  box-shadow: 0 0 0 4px rgba(214, 64, 42, 0.25);
+}
+
+.section,
+.category-section,
+.catalogue-section,
+.about-section,
+.contact-section {
+  background: var(--unisun-forest);
+  color: var(--unisun-oat-light);
+}
+.proof-bar {
+  background: var(--unisun-forest-dark);
+  color: var(--unisun-oat-light);
+  border-color: var(--unisun-line-dark);
+}
+.solutions-section {
+  background: var(--unisun-forest-dark);
+  color: var(--unisun-oat-light);
+}
+.cta-section {
+  background: var(--unisun-forest-mid);
+  color: var(--unisun-oat-light);
+}
+.site-footer {
+  background: var(--unisun-forest-dark);
+  color: var(--unisun-oat-light);
+}
+
+/* Headings and copy on forest */
+.hero-copy h1,
+.section-heading h2,
+.about-copy h2,
+.solutions-copy h2,
+.cta-copy h2,
+.contact-copy h2 {
+  color: var(--unisun-oat-light);
+}
+.hero-copy h1 em,
+.about-copy h2 em {
+  color: var(--unisun-tomato-soft);
+}
+.hero-copy > p,
+.section-heading > p,
+.about-copy > p,
+.solutions-copy > p,
+.cta-copy > p,
+.contact-copy > p {
+  color: var(--unisun-on-forest);
+}
+.kicker,
+.section-kicker,
+.section-kicker.light {
+  color: var(--unisun-oat-deep);
+}
+.kicker > span {
+  background: var(--unisun-tomato);
+}
+
+/* ---------- 30% OAT: header, hero, cards, forms ---------- */
+.site-header {
+  background: white;
+  border-bottom: 1px solid var(--unisun-line);
+}
+.main-nav button,
+.language-toggle,
+.mobile-menu {
+  color: var(--unisun-forest);
+}
+.main-nav button:hover,
+.language-toggle:hover {
+  color: var(--unisun-tomato-dark);
+}
+.header-cta,
+.nav-mobile-cta {
+  background: var(--unisun-tomato);
+  color: #fff;
+  border-color: var(--unisun-tomato);
+}
+.header-cta:hover,
+.nav-mobile-cta:hover {
+  background: var(--unisun-tomato-dark);
+}
+.header-cta svg {
+  color: #fff;
+}
+
+/* Legacy static hero (kept in case it is still rendered) */
+.hero-section {
+  background: var(--unisun-forest);
+  color: var(--unisun-oat-light);
+}
+.hero-backdrop {
+  background: linear-gradient(
+    112deg,
+    var(--unisun-forest) 0 51%,
+    var(--unisun-forest-dark) 51% 100%
+  );
+}
+.hero-ring,
+.ring-two {
+  border-color: rgba(243, 235, 221, 0.14);
+}
+.hero-cross {
+  background: var(--unisun-tomato);
+  opacity: 0.45;
+}
+.hero-product-image {
+  background: var(--unisun-oat-light);
+}
+.hero-product-image:before {
+  background: radial-gradient(
+    circle at 50% 48%,
+    var(--unisun-oat-deep),
+    transparent 58%
+  );
+}
+.image-corner {
+  border-color: var(--unisun-tomato);
+}
+.hero-product-caption {
+  background: var(--unisun-forest-dark);
+  color: var(--unisun-oat-light);
+}
+.hero-product-caption span,
+.hero-side-note {
+  color: var(--unisun-oat-deep);
+}
+.hero-product-caption button {
+  background: var(--unisun-tomato);
+  color: #fff;
+}
+.hero-product-caption button:hover {
+  background: var(--unisun-tomato-dark);
+}
+.hero-side-note span {
+  background: var(--unisun-tomato);
+}
+.hero-scroll {
+  color: var(--unisun-oat-deep);
+}
+.hero-scroll svg {
+  color: var(--unisun-tomato-soft);
+}
+.assurance-icon {
+  background: var(--unisun-oat);
+  color: var(--unisun-tomato-dark);
+  border-color: var(--unisun-oat-deep);
+}
+.hero-assurance b {
+  color: var(--unisun-oat-light);
+}
+.hero-assurance small {
+  color: var(--unisun-oat-deep);
+}
+
+/* ---------- Buttons (tomato = primary action) ---------- */
+.button-primary,
+.button-dark,
+.contact-form .button,
+.quote-dialog .button {
+  background: var(--unisun-tomato);
+  color: #fff;
+  border-color: var(--unisun-tomato);
+}
+.button-primary:hover,
+.button-dark:hover,
+.contact-form .button:hover,
+.quote-dialog .button:hover {
+  background: var(--unisun-tomato-dark);
+  border-color: var(--unisun-tomato-dark);
+}
+.button-dark svg,
+.button-primary svg {
+  color: #fff;
+}
+.button-outline {
+  background: transparent;
+  color: var(--unisun-oat-light);
+  border-color: rgba(250, 247, 240, 0.55);
+}
+.button-outline svg {
+  color: var(--unisun-tomato-soft);
+}
+.button-outline:hover {
+  background: var(--unisun-oat);
+  color: var(--unisun-forest-dark);
+  border-color: var(--unisun-oat);
+}
+.button-light {
+  background: var(--unisun-oat);
+  color: var(--unisun-forest-dark);
+  border-color: var(--unisun-oat);
+}
+.button-light svg {
+  color: var(--unisun-tomato-dark);
+}
+.button-light:hover {
+  background: var(--unisun-oat-deep);
+}
+.text-cta {
+  color: var(--unisun-oat-light);
+  border-color: rgba(250, 247, 240, 0.4);
+}
+.text-cta svg {
+  color: var(--unisun-tomato-soft);
+}
+.text-cta:hover {
+  color: var(--unisun-tomato-soft);
+  border-color: var(--unisun-tomato-soft);
+}
+.product-link {
+  color: var(--unisun-forest);
+  border-color: rgba(35, 75, 56, 0.3);
+}
+.product-link svg {
+  color: var(--unisun-tomato-dark);
+}
+.product-link:hover {
+  color: var(--unisun-tomato-dark);
+  border-color: var(--unisun-tomato-dark);
+}
+
+/* ---------- Proof strip ---------- */
+.proof-intro span {
+  color: var(--unisun-oat-deep);
+}
+.proof-intro b,
+.proof-item b {
+  color: var(--unisun-oat-light);
+}
+.proof-item {
+  border-color: var(--unisun-line-dark);
+}
+.proof-item > svg {
+  color: var(--unisun-tomato-soft);
+}
+.proof-item small {
+  color: rgba(250, 247, 240, 0.72);
+}
+
+/* ---------- Categories ---------- */
+.category-card {
+  background: var(--unisun-forest-dark);
+  color: var(--unisun-oat-light);
+}
+.category-card:after {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 54, 40, 0.08) 15%,
+    rgba(23, 54, 40, 0.9) 100%
+  );
+}
+.category-number {
+  color: var(--unisun-oat-light);
+}
+.category-content small {
+  color: var(--unisun-oat-deep);
+}
+.category-arrow {
+  background: transparent;
+  border-color: rgba(250, 247, 240, 0.5);
+  color: var(--unisun-oat-light);
+}
+.category-card:hover .category-arrow {
+  background: var(--unisun-tomato);
+  border-color: var(--unisun-tomato);
+  color: #fff;
+}
+
+/* ---------- Catalogue (oat surfaces on forest) ---------- */
+.catalogue-controls {
+  background: var(--unisun-oat-light);
+  border-color: var(--unisun-line);
+}
+.catalogue-search {
+  background: var(--unisun-white);
+  border-color: var(--unisun-line);
+  color: var(--unisun-tomato-dark);
+}
+.catalogue-search input {
+  color: var(--unisun-ink);
+}
+.catalogue-filters button {
+  background: transparent;
+  color: var(--unisun-forest);
+}
+.catalogue-filters button:hover {
+  color: var(--unisun-tomato-dark);
+}
+.catalogue-filters button.active,
+.catalogue-filters button[aria-pressed="true"] {
+  background: var(--unisun-forest);
+  border-color: var(--unisun-forest);
+  color: var(--unisun-oat-light);
+}
+.product-card {
+  background: var(--unisun-oat-light);
+  border-color: var(--unisun-line);
+  color: var(--unisun-ink);
+}
+.product-card:hover {
+  border-color: rgba(214, 64, 42, 0.45);
+  box-shadow: 0 18px 40px rgba(10, 25, 18, 0.28);
+}
+.product-image {
+  background: var(--unisun-oat-deep);
+}
+.product-featured .product-image {
+  background: var(--unisun-oat);
+}
+.product-label {
+  background: var(--unisun-oat-light);
+  color: var(--unisun-tomato-dark);
+}
+.product-image > button {
+  background: var(--unisun-tomato);
+  color: #fff;
+}
+.product-image > button:hover {
+  background: var(--unisun-forest-dark);
+}
+.product-category {
+  color: var(--unisun-tomato-dark);
+}
+.product-details h3 {
+  color: var(--unisun-forest-dark);
+}
+.product-details p {
+  color: var(--unisun-muted);
+}
+.catalogue-disclaimer {
+  color: rgba(250, 247, 240, 0.65);
+}
+.empty-state {
+  background: var(--unisun-oat-light);
+  border-color: var(--unisun-line);
+  color: var(--unisun-muted);
+}
+.empty-state b {
+  color: var(--unisun-forest-dark);
+}
+.empty-state button {
+  color: var(--unisun-tomato-dark);
+}
+
+/* ---------- Solutions + CTA ---------- */
+.photo-note span {
+  color: var(--unisun-tomato-soft);
+}
+.photo-note b {
+  color: var(--unisun-oat-light);
+}
+.service-steps > div {
+  border-color: var(--unisun-line-dark);
+}
+.service-steps > div > span,
+.service-steps svg {
+  color: var(--unisun-tomato-soft);
+}
+.service-steps b {
+  color: var(--unisun-oat-light);
+}
+.service-steps small {
+  color: rgba(250, 247, 240, 0.72);
+}
+.cta-decoration {
+  border-color: rgba(243, 235, 221, 0.2);
+  box-shadow:
+    0 0 0 55px rgba(243, 235, 221, 0.04),
+    0 0 0 110px rgba(243, 235, 221, 0.03);
+}
+
+/* ---------- About ---------- */
+.about-visual {
+  background: var(--unisun-forest-dark);
+}
+.about-copy li {
+  color: var(--unisun-oat-deep);
+}
+.about-copy li svg {
+  color: var(--unisun-tomato-dark);
+  background: var(--unisun-oat);
+}
+.about-logo-card {
+  background: var(--unisun-oat-light);
+  color: var(--unisun-forest);
+  box-shadow: 0 15px 35px rgba(10, 25, 18, 0.3);
+}
+.about-logo-card b {
+  color: var(--unisun-forest-dark);
+}
+.about-logo-card small {
+  color: var(--unisun-muted);
+}
+.about-blue-mark {
+  border-color: var(--unisun-tomato);
+}
+
+/* ---------- Contact, forms, dialog ---------- */
+.contact-points > div > span {
+  background: var(--unisun-oat);
+  color: var(--unisun-forest);
+}
+.contact-points b {
+  color: var(--unisun-oat-light);
+}
+.contact-points small {
+  color: var(--unisun-oat-deep);
+}
+.contact-form {
+  background: var(--unisun-oat-light);
+  border: 1px solid var(--unisun-line);
+  color: var(--unisun-ink);
+  box-shadow: 0 18px 55px rgba(10, 25, 18, 0.3);
+}
+.form-heading span {
+  color: var(--unisun-tomato-dark);
+}
+.form-heading b {
+  color: var(--unisun-forest-dark);
+}
+.contact-form label,
+.quote-dialog label {
+  color: var(--unisun-forest-dark);
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.quote-dialog input,
+.quote-dialog select,
+.quote-dialog textarea {
+  background: var(--unisun-white);
+  color: var(--unisun-ink);
+  border-color: var(--unisun-line);
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.quote-dialog input:focus,
+.quote-dialog select:focus,
+.quote-dialog textarea:focus {
+  border-color: var(--unisun-tomato);
+  box-shadow: 0 0 0 3px rgba(214, 64, 42, 0.18);
+}
+.form-status {
+  color: var(--unisun-forest-dark);
+  background: var(--unisun-oat);
+  border-left-color: var(--unisun-tomato);
+}
+.rtl .form-status {
+  border-left: 0;
+  border-right: 3px solid var(--unisun-tomato);
+}
+.form-legal {
+  color: var(--unisun-muted);
+}
+.modal-backdrop {
+  background: rgba(15, 31, 23, 0.78);
+}
+.quote-dialog {
+  background: var(--unisun-oat-light);
+  color: var(--unisun-ink);
+}
+.quote-dialog h2 {
+  color: var(--unisun-forest-dark);
+}
+.quote-dialog h2 em {
+  color: var(--unisun-tomato-dark);
+}
+.quote-dialog > p {
+  color: var(--unisun-muted);
+}
+.dialog-close {
+  background: var(--unisun-oat-deep);
+  color: var(--unisun-forest);
+  border-color: var(--unisun-line);
+}
+
+/* ---------- Footer ---------- */
+.footer-brand img {
+  background: var(--unisun-oat-light);
+}
+.site-footer p,
+.site-footer span {
+  color: rgba(250, 247, 240, 0.76);
+}
+.footer-links > b,
+.footer-contact > b {
+  color: var(--unisun-oat-deep);
+}
+.footer-links button {
+  color: rgba(250, 247, 240, 0.76);
+}
+.footer-links button:hover {
+  color: var(--unisun-oat-light);
+}
+.footer-contact button {
+  color: var(--unisun-oat-light);
+  border-color: rgba(250, 247, 240, 0.35);
+}
+.footer-contact button svg {
+  color: var(--unisun-tomato-soft);
+}
+.footer-bottom {
+  border-color: var(--unisun-line-dark);
+  color: rgba(250, 247, 240, 0.62);
+}
+
+/* ---------- Mobile nav ---------- */
+@media (max-width: 800px) {
+  .main-nav {
+    background: var(--unisun-oat-light);
+  }
+  .main-nav button {
+    border-color: var(--unisun-line);
+  }
+  .main-nav .nav-mobile-cta {
+    background: var(--unisun-tomato);
+    color: #fff;
+  }
+}
+
+/* ---------- Focus: tomato, tuned for dark and light surfaces ---------- */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--unisun-tomato-soft);
+  outline-offset: 3px;
+}
+.site-header :focus-visible,
+.catalogue-controls :focus-visible,
+.product-card :focus-visible,
+.contact-form :focus-visible,
+.quote-dialog :focus-visible,
+.main-nav :focus-visible {
+  outline-color: var(--unisun-tomato-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

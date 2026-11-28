@@ -1,0 +1,16 @@
+{
+  "name": "UNISUN Auto Machines and Equipments Trading L.L.C.",
+  "short_name": "UNISUN",
+  "description": "Automotive equipment and practical workshop solutions for businesses across the UAE.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#202321",
+  "icons": [
+    {
+      "src": "/unisun-logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}
